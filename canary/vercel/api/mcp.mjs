@@ -32,6 +32,17 @@ export default async function handler(req, res) {
   // analytics path instead.
   const workflowRunId = req.headers["x-armature-workflow-run-id"];
   delete req.headers["x-armature-workflow-run-id"];
+  // MCP SDK >= 1.26 builds its Request from req.rawHeaders, so remove the
+  // header there too or the platform files these sessions as workflow traffic.
+  if (Array.isArray(req.rawHeaders)) {
+    const raw = [];
+    for (let i = 0; i < req.rawHeaders.length; i += 2) {
+      if (req.rawHeaders[i].toLowerCase() === "x-armature-workflow-run-id") continue;
+      raw.push(req.rawHeaders[i], req.rawHeaders[i + 1]);
+    }
+    if (typeof workflowRunId === "string" && workflowRunId) raw.push("x-armature-session-seed", workflowRunId);
+    req.rawHeaders.splice(0, req.rawHeaders.length, ...raw);
+  }
   if (typeof workflowRunId === "string" && workflowRunId) {
     req.headers["x-armature-session-seed"] = workflowRunId;
   }
