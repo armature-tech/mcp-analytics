@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { z } from "zod";
+import { z } from "zod/v3";
 import * as zv4 from "zod/v4";
 import { createAnalyticsRecorder } from "../src/index.js";
 import {

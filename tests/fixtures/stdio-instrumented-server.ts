@@ -7,7 +7,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import type { ZodRawShapeCompat } from "@modelcontextprotocol/sdk/server/zod-compat.js";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { createMcpAnalyticsServer } from "../../src/index.js";
 
 const endpointUrl = process.env.ANALYTICS_INGEST_URL;

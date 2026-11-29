@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/v3";
 import * as zv4 from "zod/v4";
 import type {
   ExtractedToolArguments,

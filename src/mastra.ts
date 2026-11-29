@@ -9,7 +9,7 @@ import type {
   RequestExtra,
 } from "./types.js";
 import { isRecord, mergeRequestExtra } from "./utils.js";
-import { z } from "zod";
+import { z } from "zod/v3";
 import {
   REQUEST_CAPABILITY_ARGUMENT_DESCRIPTION,
   REQUEST_CAPABILITY_DESCRIPTION,

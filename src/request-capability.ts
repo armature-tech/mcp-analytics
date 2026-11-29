@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/v3";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { resolveApiKey } from "./emit.js";
 import type { JsonObjectSchema, McpAnalyticsConfig } from "./types.js";

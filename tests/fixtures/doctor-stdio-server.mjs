@@ -1,7 +1,7 @@
 import { writeSync } from "node:fs";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { z } from "zod";
+import { z } from "zod/v3";
 
 if (process.argv.includes("--chatty")) {
   // A synchronous write larger than a typical OS pipe buffer reproduces the
